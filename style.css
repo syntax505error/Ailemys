@@ -1,0 +1,113 @@
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:"Poppins",sans-serif;
+    background:radial-gradient(circle at top,#ffd6e8,#0f172a 55%,#020617);
+    color:#f9fafb;
+}
+
+/* GENERAL */
+.container{width:92%;max-width:1100px;margin:0 auto}
+section{padding:4rem 0}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:20;background:rgba(15,23,42,0.8);backdrop-filter:blur(8px)}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;padding:.8rem 0}
+.nav-title{font-weight:600;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase}
+.nav-links{display:flex;gap:1rem}
+.nav-links a{text-decoration:none;color:#e5e7eb;font-size:.85rem}
+
+/* HERO */
+.hero{min-height:80vh;display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem}
+.hero-title{font-size:clamp(1.6rem,6vw,2.5rem);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.hero-sub{margin-top:1rem;font-size:clamp(0.9rem,3vw,0.95rem);color:#e5e7eb;max-width:420px}
+.hero-sub span{color:#fda4af}
+.hero-actions{margin-top:1.75rem;display:flex;gap:1rem}
+
+/* BUTTONS */
+.btn{padding:.7rem 1.4rem;border-radius:999px;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;border:none;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,#fb7185,#f97316);color:#111}
+.btn-ghost{background:transparent;border:1px solid #94a3b8;color:#e5e7eb}
+
+/* HERO CARD */
+.hero-card{padding:1.5rem;border-radius:1.5rem;background:rgba(15,23,42,0.9);border:1px solid #94a3b8;position:relative}
+.hero-card-tag{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#e5e7eb}
+.hero-card-main{margin-top:1rem;font-size:.9rem;line-height:1.6}
+.hero-card-main span{color:#fda4af;font-weight:600}
+.hero-card-foot{margin-top:1rem;font-size:.8rem;color:#cbd5f5;opacity:.9}
+.heart-orbit{position:absolute;top:10%;right:12%;width:60px;height:60px;border:1px dashed #fb718580;display:grid;place-items:center;border-radius:50%;animation:spin 10s infinite linear}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* STORY */
+.section-sub{text-align:center;color:#cbd5f5;margin-bottom:1.5rem;font-size:.85rem}
+.story-timeline{display:grid;gap:1.25rem;max-width:650px;margin:0 auto}
+.story-step{padding:1rem;border:1px solid #94a3b8;border-radius:1.5rem;background:rgba(15,23,42,0.7);position:relative}
+.story-step::before{content:attr(data-step);position:absolute;right:1rem;top:.8rem;font-size:.75rem;color:#94a3b8}
+.story-title{font-weight:600;font-size:.95rem;margin-bottom:.3rem}
+.story-text{font-size:.9rem;color:#e5e7eb}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.5rem}
+.photo-card{border-radius:1.2rem;border:1px solid #94a3b8;background:rgba(15,23,42,0.8);overflow:hidden;display:flex;flex-direction:column}
+.photo-img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.photo-caption{padding:.9rem;font-size:.8rem;color:#e5e7eb;flex-grow:1;display:flex;align-items:center}
+
+/* CONFESSION */
+.confession-box{text-align:center;padding:2rem;border-radius:1.5rem;background:rgba(15,23,42,0.85);border:1px solid #f8fafc}
+.confession-question{font-size:1.1rem;font-weight:600;margin-bottom:.75rem}
+.confession-text{font-size:.9rem;color:#e5e7eb;margin-bottom:1.5rem}
+.answer-buttons{display:flex;justify-content:center;gap:1rem;min-height:3rem;position:relative}
+
+/* MODALS */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.75);display:none;align-items:center;justify-content:center;z-index:999}
+.modal{background:#0f172a;padding:2rem;border-radius:1.5rem;border:1px solid #f8fafc;text-align:center;max-width:400px}
+.modal h3{margin-bottom:1rem}
+.modal-close{padding:.5rem 1rem;border-radius:999px;border:1px solid #94a3b8;background:transparent;color:#e5e7eb;cursor:pointer}
+.modal-badge{color:#fecaca;font-size:.75rem;margin-bottom:.5rem}
+
+/* SECRET BUTTON */
+.secret-btn{position:fixed;bottom:1.2rem;right:1.2rem;padding:.5rem 1rem;border-radius:999px;border:1px dashed #fff;background:#0f172aaa;color:#fff;font-size:.7rem;text-transform:uppercase;cursor:pointer}
+
+/* HEART ANIMATION */
+.heart{position:fixed;top:-20px;font-size:20px;animation:fall 3.5s linear forwards}
+@keyframes fall{
+    0%{transform:translateY(-20px)}
+    100%{transform:translateY(110vh)}
+}
+
+/* Accessibility: disable animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *{animation:none !important; transition:none !important}
+}
+
+/* Responsive: stack hero columns, larger touch targets, and tweak hearts on smaller screens */
+@media (max-width: 768px) {
+    .hero-grid{grid-template-columns:1fr;gap:1.25rem}
+    .hero{min-height:60vh}
+    .nav-links{display:none}
+    .hero-actions{flex-direction:column;align-items:stretch}
+    .hero-actions .btn{width:100%;max-width:none}
+    .hero-card{order:2}
+    .hero-grid > div{order:1}
+    .answer-buttons{flex-direction:column;gap:.65rem}
+    .modal{width:calc(100% - 48px);max-width:420px}
+    .secret-btn{right:.9rem;bottom:.9rem}
+    .heart{font-size:16px}
+}
+
+/* Extra small phones */
+@media (max-width: 420px) {
+    .container{width:94%}
+    .hero-title{font-size:clamp(1.4rem,7.5vw,2.1rem)}
+    .hero-sub{font-size:0.95rem}
+    .btn{font-size:1rem;padding:.75rem 1rem}
+    .photo-card{padding:.75rem}
+    .heart{font-size:14px}
+}
+
+/* Reduce decorative hearts and heavy animations on very small screens to improve performance */
+@media (max-width: 360px) {
+    .heart{display:none}
+    .heart-orbit{display:none}
+}
